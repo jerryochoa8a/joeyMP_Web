@@ -4,6 +4,7 @@ import { FaSquareInstagram } from "react-icons/fa6";
 import Styles from './Home.module.css';
 import Popup from './ItemPopup';
 import axios from 'axios';
+import { addToCart } from '../utils/cart';
 
 function Home() {
     const [openPopup, setPopup] = useState(false);
@@ -56,9 +57,10 @@ function Home() {
                             <h2>{popupItem.name}</h2>
                             <p>{popupItem.description}</p>
                             <p>Price: ${popupItem.price}</p>
-                            <button className={Styles.buttonStyle} onClick={() => {
+                            <button className={Styles.buttonStyle} onClick={() => addToCart(popupItem)}>Add to cart</button>
+                            {/* <button className={Styles.buttonStyle} onClick={() => {
                                 window.open("https://www.instagram.com/joeymealprep?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==");
-                            }}>Order Now!</button>
+                            }}>Order Now!</button> */}
                         </>
                     )}
                 </Popup>

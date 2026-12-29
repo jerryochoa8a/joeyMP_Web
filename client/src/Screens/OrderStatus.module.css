@@ -1,0 +1,215 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 132px 7vw 70px;
+    background: #212121;
+    color: #f4f4f4;
+}
+
+.content {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #fe0083;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.content h1 {
+    margin: 0;
+    color: #70ccd7;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -0.04em;
+}
+
+.intro {
+    margin: 10px 0 26px;
+    color: #b9b9b9;
+    font-size: 1rem;
+}
+
+.lookupForm {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid #414849;
+    border-radius: 12px;
+    background: #272a2a;
+}
+
+.lookupForm label {
+    grid-column: 1 / -1;
+    color: #e8e8e8;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.lookupForm input {
+    min-width: 0;
+    border: 1px solid #535c5d;
+    border-radius: 6px;
+    background: #212525;
+    color: #f4f4f4;
+    font: inherit;
+    padding: 11px 12px;
+}
+
+.lookupForm input:focus {
+    border-color: #70ccd7;
+    outline: 2px solid rgba(112, 204, 215, 0.18);
+}
+
+.lookupForm button {
+    border: 0;
+    border-radius: 6px;
+    background: #70ccd7;
+    color: #171a1a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 11px 17px;
+}
+
+.lookupForm button:hover {
+    background: #fe0083;
+    color: #fff;
+}
+
+.lookupForm button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+.results h2 {
+    margin: 0 0 14px;
+    color: #70ccd7;
+    font-size: 1.25rem;
+}
+
+.orderCard {
+    margin-bottom: 14px;
+    padding: 20px;
+    border: 1px solid #414849;
+    border-radius: 12px;
+    background: #272a2a;
+}
+
+.orderTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #414849;
+}
+
+.orderId {
+    color: #f4f4f4;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.orderTop p {
+    margin: 5px 0 0;
+    color: #9ba6a7;
+    font-size: 0.82rem;
+}
+
+.status {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 10px;
+}
+
+.statusStack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.paid {
+    background: rgba(112, 204, 215, 0.16);
+    color: #70ccd7;
+}
+
+.unpaid {
+    background: rgba(254, 0, 131, 0.13);
+    color: #ff73b5;
+}
+
+.preparing {
+    background: rgba(255, 255, 255, 0.08);
+    color: #c4cecf;
+}
+
+.orderItems {
+    display: grid;
+    gap: 7px;
+    margin: 15px 0;
+    padding: 0;
+    color: #d6dada;
+    font-size: 0.9rem;
+    list-style: none;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 13px;
+    border-top: 1px solid #414849;
+    color: #e8e8e8;
+}
+
+.total strong {
+    color: #fff;
+}
+
+.error,
+.noOrders {
+    margin: 18px 0 0;
+    color: #ff92c5;
+    font-size: 0.92rem;
+}
+
+.noOrders {
+    padding: 18px 20px;
+    border: 1px solid #414849;
+    border-radius: 10px;
+    background: #272a2a;
+}
+
+@media (max-width: 540px) {
+    .page {
+        padding: 120px 16px 48px;
+    }
+
+    .lookupForm {
+        grid-template-columns: 1fr;
+        padding: 17px;
+    }
+
+    .lookupForm label {
+        grid-column: auto;
+    }
+
+    .orderTop {
+        flex-direction: column;
+    }
+
+    .statusStack {
+        justify-content: flex-start;
+    }
+}

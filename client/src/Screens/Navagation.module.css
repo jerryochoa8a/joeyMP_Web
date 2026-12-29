@@ -23,6 +23,17 @@
     width: auto;
 }
 
+.statusLink {
+    margin-right: auto;
+    color: #70ccd7;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.statusLink:hover {
+    color: #fe0083;
+}
+
 /* Cart on right */
 .cartContainer {
     margin-left: auto;
@@ -60,5 +71,9 @@
 
     .cartIcon {
         font-size: 26px;
+    }
+
+    .statusLink {
+        font-size: 12px;
     }
 }
