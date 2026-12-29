@@ -18,19 +18,20 @@ function saveCart(cart) {
   window.dispatchEvent(new Event('cartUpdated'));
 }
 
-export function addToCart(item) {
+export function addToCart(item, quantity = 1) {
+  const amount = Math.max(1, Math.floor(Number(quantity) || 1));
   const cart = getCart();
   const existingItem = cart.find((cartItem) => cartItem.id === item._id);
 
   if (existingItem) {
-    existingItem.quantity += 1;
+    existingItem.quantity = (Number(existingItem.quantity) || 0) + amount;
   } else {
     cart.push({
       id: item._id,
       name: item.name,
       price: Number(item.price) || 0,
       image: item.image,
-      quantity: 1,
+      quantity: amount,
     });
   }
 

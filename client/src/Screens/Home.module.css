@@ -1,20 +1,29 @@
 .NewArrivals_container {
-    background-color: #212121;
+    background-color: #30263a;
     height: auto;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding: 28px 20px 22px;
     text-align: center;
+    border-bottom: 1px solid rgba(112, 204, 215, 0.16);
 }
 
 .NewArrivals_container h3 {
     color: #70CCD7;
+    margin: 0;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.NewArrivals_container a {
+    display: inline-block;
+    margin: 20px 0 12px;
 }
 
 .instagram {
     color: #70CCD7;
-    font-size: 100px;
+    font-size: 52px;
     border-radius: 20%;
-    margin: 50px;
+    margin: 0;
 
     /* Dim glow */
     box-shadow: 0px 0px 15px rgba(45, 255, 196, 0.4);
@@ -25,10 +34,22 @@
 }
 
 .instagram:hover {
-    color: #11eaf2;
+    color: #fe65ad;
 
     /* Bright glow */
-    box-shadow: 0px 0px 55px rgba(45, 255, 196, 1);
+    box-shadow: 0px 0px 26px rgba(254, 0, 131, 0.34);
+}
+
+.NewArrivals_container p {
+    display: table;
+    margin: 0 auto;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #c7c5cb;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
 }
 
 
@@ -58,47 +79,67 @@
 }
 
 .item_Box {
-    background-color: #212121;
+    box-sizing: border-box;
+    background: linear-gradient(155deg, #29292d, #1d1d21 74%);
     padding: 20px;
-    /* padding-bottom: 80px; */
-    border-radius: 10%;
+    border: 1px solid rgba(112, 204, 215, 0.22);
+    border-radius: 20px;
     width: 350px;
-    /* height: 400px; */
-    height: 100%;
+    height: 400px;
     margin-top: 10px;
     margin-left: auto;
     margin-right: auto;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
 
+.item_Box:hover {
+    transform: translateY(-4px);
+    border-color: rgba(112, 204, 215, 0.62);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38), 0 0 20px rgba(112, 204, 215, 0.08);
 }
 
 .item_Box img {
+    display: block;
     width: 100%;
-    /* height: 80%; */
-    object-fit: fill;
-    border-radius: 10%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #212121;
+    border-radius: 13px;
 }
 
 .item_Img_box {
-    height: 70%;
+    height: 240px;
+    flex: 0 0 240px;
 }
 
 .item_Info_box {
-    /* background-color: blueviolet; */
-    height: 100%;
+    flex: 1;
     width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .item_Info_box h3 {
+    margin: 0;
     font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-    color: #70CCD7;
+    color: #83dce5;
     text-align: center;
     text-transform: capitalize;
-    font-size: 30px;
-    font-weight: 550;
-    letter-spacing: 1.2px;
-    padding-top: 15px;
-    transition: color 0.2s ease;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    padding-top: 0;
+    transition: color 180ms ease;
+}
+
+.item_Box:hover .item_Info_box h3 {
+    color: #a6f2f5;
 }
 
 /* for the popup */
@@ -127,16 +168,126 @@ a {
 }
 
 .buttonStyle {
-  background-color: #70CCD7;
-  color: black;
+  background: #70ccd7;
+  color: #17191b;
   border: none;
-  padding: 6px 12px;
+  min-height: 46px;
+  padding: 0 20px;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(112, 204, 215, 0.14);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .buttonStyle:hover {
   background-color: #fe0083;
   color: white;
+  transform: translateY(-1px);
+}
+
+.popupDetails {
+    padding-top: 0;
+}
+
+.popupDetails h2 {
+    margin: 0 32px 8px;
+    padding: 0;
+    color: #70ccd7;
+    font-size: clamp(1.65rem, 5vw, 2.2rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.popupDescription {
+    max-width: 420px;
+    margin: 0 auto 14px;
+    color: #c8c5cc;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.popupFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.popupPriceLabel {
+    display: grid;
+    gap: 3px;
+    color: #a9a6af;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.popupPriceLabel span {
+    color: #f7f5f8;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.popupPurchase {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.popupQuantity {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid rgba(112, 204, 215, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4f4f4;
+}
+
+.popupQuantity button {
+    width: 36px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: #70ccd7;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.popupQuantity button:hover {
+    background: rgba(112, 204, 215, 0.12);
+}
+
+.popupQuantity span {
+    min-width: 26px;
+    color: #f4f4f4;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 420px) {
+    .popupFooter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .popupPurchase {
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 420px) {
+    .item_Box {
+        width: min(350px, calc(100vw - 32px));
+    }
 }

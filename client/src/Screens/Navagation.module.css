@@ -25,13 +25,46 @@
 
 .statusLink {
     margin-right: auto;
-    color: #70ccd7;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid rgba(112, 204, 215, 0.38);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(112, 204, 215, 0.12), rgba(112, 204, 215, 0.04));
+    color: #b9f2f4;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
     text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.statusLink::after {
+    content: '→';
+    color: #70ccd7;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 160ms ease, color 160ms ease;
 }
 
 .statusLink:hover {
-    color: #fe0083;
+    border-color: rgba(254, 0, 131, 0.65);
+    background: rgba(254, 0, 131, 0.12);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(254, 0, 131, 0.12);
+}
+
+.statusLink:hover::after {
+    color: #fe65ad;
+    transform: translateX(2px);
+}
+
+.statusLink:focus-visible {
+    outline: 2px solid #70ccd7;
+    outline-offset: 3px;
 }
 
 /* Cart on right */
@@ -74,6 +107,15 @@
     }
 
     .statusLink {
-        font-size: 12px;
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .statusLink,
+    .statusLink::after {
+        transition: none;
     }
 }

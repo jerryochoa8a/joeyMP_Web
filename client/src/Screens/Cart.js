@@ -52,7 +52,6 @@ function Cart() {
         <main className={Styles.cartPage}>
             <div className={Styles.cartContent}>
                 <header className={Styles.cartHeader}>
-                    <p className={Styles.eyebrow}>JOEY MEAL PREP</p>
                     <h1>Your cart</h1>
                     <p className={Styles.cartIntro}>Review your picks before you place your order.</p>
                 </header>
