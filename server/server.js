@@ -13,6 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
   origin: 'http://localhost:3000',
+//   origin: 'http://localhost:8000',
   credentials: true
 }));
 
@@ -31,6 +32,7 @@ require('./config/mongoose.config');
 ======================= */
 require('./routes/item.routes')(app);
 require('./routes/admin.routes')(app);
+require('./routes/order.routes')(app);
 
 /* =======================
    Production React Build
