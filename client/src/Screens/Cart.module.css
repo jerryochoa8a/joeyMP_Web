@@ -1,7 +1,7 @@
 .cartPage {
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 80px 7vw 76px;
+    padding: 80px 11vw 76px 7vw;
     background: #212121;
     color: #f4f4f4;
 }
@@ -357,7 +357,7 @@
 
 @media (max-width: 760px) {
     .cartPage {
-        padding: 80px 20px 48px;
+        padding: 80px 36px 48px 20px;
     }
 
     .cartHeader {
@@ -389,7 +389,7 @@
 
 @media (max-width: 420px) {
     .cartPage {
-        padding-right: 14px;
+        padding-right: 26px;
         padding-left: 14px;
     }
 

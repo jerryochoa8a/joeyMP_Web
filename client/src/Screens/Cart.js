@@ -7,6 +7,7 @@ import { clearCart, getCart, removeFromCart, setCartQuantity } from '../utils/ca
 function Cart() {
     const [items, setItems] = useState(getCart);
     const [phone, setPhone] = useState('');
+    const [customerName, setCustomerName] = useState('');
     const [placingOrder, setPlacingOrder] = useState(false);
     const [orderError, setOrderError] = useState('');
     const [placedOrder, setPlacedOrder] = useState(null);
@@ -35,6 +36,7 @@ function Cart() {
         setPlacingOrder(true);
         try {
             const response = await axios.post('/api/orders', {
+                customerName,
                 phone,
                 items: items.map(({ id, quantity }) => ({ id, quantity })),
             });
@@ -98,12 +100,15 @@ function Cart() {
                             <div className={Styles.summaryLine}><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></div>
                             <p className={Styles.summaryNote}>Submit your order, then pay the total with Zelle. We’ll use your phone number to find your order status.</p>
                             <form className={Styles.orderForm} onSubmit={handlePlaceOrder}>
+                                <label htmlFor="order-name">Your name</label>
+                                <input id="order-name" type="text" autoComplete="name" maxLength="100" value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Full name" required />
                                 <label htmlFor="order-phone">Phone number</label>
                                 <input id="order-phone" type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="(555) 555-5555" required />
                                 {orderError && <p className={Styles.orderError} role="alert">{orderError}</p>}
                                 <button className={Styles.orderButton} type="submit" disabled={placingOrder}>{placingOrder ? 'Submitting…' : 'Place order'}</button>
                             </form>
                             <p className={Styles.paymentNote}>Your order will show as unpaid until the Zelle payment is confirmed.</p>
+                            <p className={Styles.paymentNote}>Please Zelle 661-678-5555</p>
                         </aside>
                     </div>
                 ) : (

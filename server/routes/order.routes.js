@@ -7,11 +7,21 @@ function normalizePhone(value) {
     return String(value || '').replace(/\D/g, '');
 }
 
+function phoneVariants(phone) {
+    if (phone.length === 10) return [phone, `1${phone}`];
+    if (phone.length === 11 && phone.startsWith('1')) return [phone, phone.slice(1)];
+    return [phone];
+}
+
 module.exports = function (app) {
     app.post('/api/orders', async (req, res) => {
         try {
             const phone = normalizePhone(req.body.phone);
+            const customerName = String(req.body.customerName || '').trim();
             const submittedItems = Array.isArray(req.body.items) ? req.body.items : [];
+            if (!customerName || customerName.length > 100) {
+                return res.status(400).json({ message: 'Enter your name (up to 100 characters).' });
+            }
             if (phone.length < 10 || phone.length > 15) {
                 return res.status(400).json({ message: 'Enter a valid phone number.' });
             }
@@ -42,7 +52,7 @@ module.exports = function (app) {
                 quantity: quantities.get(String(product._id)),
             }));
             const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-            const order = await Order.create({ phone, items, total });
+            const order = await Order.create({ customerName, phone, items, total });
             return res.status(201).json({ orderId: order._id, total: order.total, isPaid: order.isPaid });
         } catch (error) {
             console.error('Could not create order:', error);
@@ -56,7 +66,7 @@ module.exports = function (app) {
             return res.status(400).json({ message: 'Enter the phone number used for the order.' });
         }
         try {
-            const orders = await Order.find({ phone }).sort({ createdAt: -1 }).limit(20).select('items.name items.quantity total isPaid isPrepared createdAt');
+            const orders = await Order.find({ phone: { $in: phoneVariants(phone) } }).sort({ createdAt: -1 }).limit(20).select('items.name items.quantity total isPaid isPrepared createdAt');
             return res.json(orders);
         } catch (error) {
             console.error('Could not look up order status:', error);

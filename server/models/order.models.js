@@ -9,6 +9,7 @@ const orderItemSchema = new mongoose.Schema({
 }, { _id: false });
 
 const orderSchema = new mongoose.Schema({
+    customerName: { type: String, required: true, trim: true, maxlength: 100 },
     phone: { type: String, required: true, index: true },
     items: { type: [orderItemSchema], required: true },
     total: { type: Number, required: true, min: 0 },

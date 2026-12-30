@@ -238,13 +238,16 @@ function Admin() {
                                         <div>
                                             <strong>Order {order._id}</strong>
                                             <span>{new Date(order.createdAt).toLocaleString()}</span>
+                                            <span>Customer: {order.customerName || 'Name not provided'}</span>
                                             <span>Customer phone: {order.phone}</span>
                                         </div>
                                         <div className={Styles.orderBadges}>
                                             <span className={`${Styles.paymentBadge} ${order.isPaid ? Styles.paidBadge : Styles.unpaidBadge}`}>
                                                 {order.isPaid ? 'Paid' : 'Unpaid'}
                                             </span>
-                                            {order.isPrepared && <span className={`${Styles.paymentBadge} ${Styles.preparedBadge}`}>Prepared</span>}
+                                            <span className={`${Styles.paymentBadge} ${order.isPrepared ? Styles.preparedBadge : Styles.unpreparedBadge}`}>
+                                                {order.isPrepared ? 'Prepared' : 'Not prepared'}
+                                            </span>
                                         </div>
                                     </div>
                                     <ul className={Styles.adminOrderItems}>
@@ -252,11 +255,15 @@ function Admin() {
                                     </ul>
                                     <div className={Styles.adminOrderBottom}>
                                         <strong>Total: ${Number(order.total).toFixed(2)}</strong>
-                                        <button className={Styles.paymentButton} type="button" disabled={updatingOrder === order._id} onClick={() => updatePaymentStatus(order, !order.isPaid)}>
-                                            {updatingOrder === order._id ? 'Saving…' : order.isPaid ? 'Mark unpaid' : 'Mark paid'}
-                                        </button>
+                                        <div className={Styles.orderActions}>
+                                            <button className={Styles.paymentButton} type="button" disabled={updatingOrder === order._id} onClick={() => updatePaymentStatus(order, !order.isPaid)}>
+                                                {updatingOrder === order._id ? 'Saving…' : order.isPaid ? 'Mark unpaid' : 'Mark paid'}
+                                            </button>
+                                            <button className={order.isPrepared ? Styles.undoPreparedButton : Styles.paymentButton} type="button" disabled={updatingPreparationOrder === order._id} onClick={() => updatePreparationStatus(order, !order.isPrepared)}>
+                                                {updatingPreparationOrder === order._id ? 'Saving…' : order.isPrepared ? 'Mark unprepared' : 'Mark prepared'}
+                                            </button>
+                                        </div>
                                     </div>
-                                    {order.isPrepared && <button className={Styles.undoPreparedButton} type="button" disabled={updatingPreparationOrder === order._id} onClick={() => updatePreparationStatus(order, false)}>Move back to cook list</button>}
                                 </article>
                             ))}
                         </div> : !orderError && <p className={Styles.noOrders}>No orders have been placed yet.</p>}
@@ -297,18 +304,19 @@ function Admin() {
                                             <div>
                                                 <strong>Order {order._id}</strong>
                                                 <span>{new Date(order.createdAt).toLocaleString()}</span>
+                                                <span>Customer: {order.customerName || 'Name not provided'}</span>
                                                 <span>Customer phone: {order.phone}</span>
                                             </div>
-                                            <span className={`${Styles.paymentBadge} ${order.isPaid ? Styles.paidBadge : Styles.unpaidBadge}`}>{order.isPaid ? 'Paid' : 'Unpaid'}</span>
+                                            <div className={Styles.orderBadges}>
+                                                <span className={`${Styles.paymentBadge} ${order.isPaid ? Styles.paidBadge : Styles.unpaidBadge}`}>{order.isPaid ? 'Paid' : 'Unpaid'}</span>
+                                                <span className={`${Styles.paymentBadge} ${order.isPrepared ? Styles.preparedBadge : Styles.unpreparedBadge}`}>{order.isPrepared ? 'Prepared' : 'Not prepared'}</span>
+                                            </div>
                                         </div>
                                         <ul className={Styles.adminOrderItems}>
                                             {order.items.map((item, index) => <li key={`${order._id}-${index}`}><span>{item.quantity} × {item.name}</span></li>)}
                                         </ul>
                                         <div className={Styles.adminOrderBottom}>
-                                            <span className={Styles.cookOrderNote}>Mark this order prepared when it’s finished.</span>
-                                            <button className={Styles.paymentButton} type="button" disabled={updatingPreparationOrder === order._id} onClick={() => updatePreparationStatus(order, true)}>
-                                                {updatingPreparationOrder === order._id ? 'Saving…' : 'Mark prepared'}
-                                            </button>
+                                            <span className={Styles.cookOrderNote}>Manage preparation status in the Orders tab.</span>
                                         </div>
                                     </article>
                                 ))}
